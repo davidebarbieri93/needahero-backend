@@ -1,0 +1,21 @@
+www.needahero.it {
+    handle /api/* {
+        reverse_proxy backend:8080
+    }
+
+    handle {
+        reverse_proxy frontend:3000
+    }
+}
+
+needahero.it {
+    redir https://www.needahero.it{uri} permanent
+}
+
+auth.needahero.it {
+    reverse_proxy keycloak:8080
+}
+
+logs.needahero.it {
+    reverse_proxy dozzle:8080
+}

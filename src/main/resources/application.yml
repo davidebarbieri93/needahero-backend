@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: needahero-backend
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:9090/realms/needahero}
+
+server:
+  servlet:
+    context-path: /api/v1
+
+stripe:
+  api-key: ${STRIPE_API_KEY:sk_test_placeholder}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_placeholder}
+  platform-commission-rate: 0.12
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
